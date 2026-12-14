@@ -4,7 +4,7 @@
 
 **From noisy API logs to a reviewed fix — one incident workflow.**
 
-[Live application](https://trace-one-ai.vercel.app) · [Repository](https://github.com/s-inbarasan/TraceOne)
+[Live application](https://trace-one-ai.vercel.app) · [Repository](https://github.com/s-inbarasan/TraceOne) · [Portfolio](https://cook-inbarasan.vercel.app/)
 
 </div>
 
@@ -183,6 +183,8 @@ Please use the private reporting instructions in [SECURITY.md](./SECURITY.md) fo
 
 <div align="center">
 
-Built by **Inbarasan** · [Portfolio](https://inbarasan-portfolio.vercel.app)
+Built by **Inbarasan** · [Portfolio](https://cook-inbarasan.vercel.app/)
+
+<a href="https://buymeacoffee.com/inbarasan"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="48" /></a>
 
 </div>
