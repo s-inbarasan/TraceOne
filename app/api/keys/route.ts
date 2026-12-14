@@ -49,7 +49,7 @@ export async function GET() {
             id: k.id,
             provider_id: k.provider_id,
             updated_at: k.updated_at,
-            encrypted_key: "••••••••" + plaintext.slice(-4),
+            encrypted_key: "••••••••" + (plaintext.length >= 4 ? plaintext.slice(-4) : ""),
             is_configured: true,
             needs_reentry: false
           };
@@ -82,8 +82,11 @@ export async function POST(req: NextRequest) {
 
     const { provider_id, api_key } = await req.json();
 
-    if (!provider_id || !api_key) {
+    if (!provider_id || typeof api_key !== "string" || !api_key.trim()) {
       return NextResponse.json({ error: "Provider and API Key are required" }, { status: 400 });
+    }
+    if (api_key.length > 4096) {
+      return NextResponse.json({ error: "API Key is too long" }, { status: 400 });
     }
 
     if (api_key.startsWith("••••••••")) {
