@@ -167,7 +167,7 @@ TraceOne/
 
 TraceOne connects to source repositories and third-party AI providers. Treat repository access, OAuth tokens, provider credentials, logs and incident payloads as sensitive.
 
-**Important implementation note:** the current API-key route writes the submitted provider key into the database field named `encrypted_key`. The route code inspected in this repository does not encrypt the value before that write. The column name alone is not evidence of encryption. Do not use real production provider keys until the persistence path and Supabase access policies have been reviewed and protected appropriately.
+**Provider-key handling:** provider credentials are now encrypted on the server with AES-256-GCM before persistence. Configure the server-only `TRACEONE_API_KEY_ENCRYPTION_KEY` environment variable before saving keys. Keys stored by the previous plaintext implementation are rejected; remove and re-enter them, and rotate any credential that may have been exposed. See [ENVIRONMENT.md](./ENVIRONMENT.md) and [SECURITY.md](./SECURITY.md).
 
 AI-generated root-cause analysis and code changes can be wrong. A generated patch is not a verified fix. Keep a human review step before opening or merging changes into production repositories.
 
