@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { decryptProviderKey } from "@/lib/security/api-key-crypto";
 import { 
   getAdapter, 
   getCachedModels, 
@@ -62,7 +63,14 @@ export async function POST(req: NextRequest) {
       }, { status: 403 });
     }
 
-    const apiKey = keyRow.encrypted_key;
+    let apiKey: string;
+    try {
+      apiKey = decryptProviderKey(keyRow.encrypted_key);
+    } catch {
+      return NextResponse.json({
+        error: "Your saved provider key cannot be decrypted. Remove it and save the key again in Settings."
+      }, { status: 409 });
+    }
     const adapter = getAdapter(providerRow.name);
 
     if (!adapter) {
