@@ -15,7 +15,7 @@ The repository's checked-in `.env.example` currently documents the following var
 1. Copy `.env.example` to `.env.local`.
 2. Set the Supabase project URL and anon key.
 3. Set `APP_URL` to the local development origin when testing callback-dependent flows.
-4. Configure provider keys through the application settings only after the storage implementation has been reviewed and secured.
+4. Generate and set `TRACEONE_API_KEY_ENCRYPTION_KEY` before saving provider keys through the application settings.
 5. Add GitHub OAuth settings and any additional integration secrets required by the route being tested. The checked-in example is not an exhaustive list of every possible deployment secret.
 
 ## Public and private values
