@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getAdapter } from "@/lib/services/ai-adapters";
+import { decryptProviderKey, encryptProviderKey } from "@/lib/security/api-key-crypto";
 
 export async function GET() {
   try {
@@ -41,13 +42,28 @@ export async function GET() {
     return NextResponse.json({
       success: true,
       providers,
-      keys: keys.map(k => ({
-         id: k.id,
-         provider_id: k.provider_id,
-         updated_at: k.updated_at,
-         encrypted_key: k.encrypted_key ? "••••••••" + k.encrypted_key.slice(-4) : "",
-         is_configured: true
-      }))
+      keys: keys.map(k => {
+        try {
+          const plaintext = decryptProviderKey(k.encrypted_key);
+          return {
+            id: k.id,
+            provider_id: k.provider_id,
+            updated_at: k.updated_at,
+            encrypted_key: "••••••••" + plaintext.slice(-4),
+            is_configured: true,
+            needs_reentry: false
+          };
+        } catch {
+          return {
+            id: k.id,
+            provider_id: k.provider_id,
+            updated_at: k.updated_at,
+            encrypted_key: "",
+            is_configured: false,
+            needs_reentry: true
+          };
+        }
+      })
     });
 
   } catch (error: any) {
@@ -104,7 +120,7 @@ export async function POST(req: NextRequest) {
     const { error } = await supabase.from('api_keys').upsert({
       user_id: user.id,
       provider_id,
-      encrypted_key: api_key,
+      encrypted_key: encryptProviderKey(api_key),
       updated_at: new Date().toISOString()
     }, { onConflict: 'user_id, provider_id' });
 
