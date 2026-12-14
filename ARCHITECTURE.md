@@ -72,5 +72,5 @@ The marketing page describes connecting a repository, retrieving source context,
 - Workspace and provider configuration is stored through Supabase.
 - GitHub and AI-provider credentials must be treated as secrets.
 - Incident logs may contain personal data, access tokens or proprietary source details. Use sanitised test fixtures during development.
-- The current provider-key route stores the submitted key value directly in a database column named `encrypted_key`; the route does not encrypt the value before writing it. See [SECURITY.md](./SECURITY.md).
+- Provider API keys are encrypted in the server runtime with AES-256-GCM before persistence. The server-only `TRACEONE_API_KEY_ENCRYPTION_KEY` must be configured. Legacy plaintext rows require the user to re-enter their key; see [SECURITY.md](./SECURITY.md).
 
